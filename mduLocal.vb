@@ -534,13 +534,13 @@ ErrRise:
         Try
 
             'frmCMS39000.Serial_Barcode.Open()
-            If frmCMS39000 IsNot Nothing Then
-                If frmCMS39000.Serial_Barcode IsNot Nothing Then
-                    If frmCMS39000.Serial_Barcode.IsOpen Then
-                        frmCMS39000.Serial_Barcode.DiscardInBuffer()
-                    End If
-                End If
-            End If
+            'If frmCMS39000 IsNot Nothing Then
+            '    If frmCMS39000.Serial_Barcode IsNot Nothing Then
+            '        If frmCMS39000.Serial_Barcode.IsOpen Then
+            '            frmCMS39000.Serial_Barcode.DiscardInBuffer()
+            '        End If
+            '    End If
+            'End If
 
         Catch ex As Exception
 
@@ -1025,11 +1025,10 @@ ErrRise:
 
         ' 外箱テーブルからも取得
         If strReadCaseCode <> "" And strReadCaseCode <> strItemCode And strReadCaseCode <> strCaseCode Then
-            pobjMastaInf.strCaseCode = strReadCaseCode
-            pobjMastaInf.lngCaseWeight = 0
-            pobjMastaInf.intCaseSave = 0
-            pobjMastaInf.intCasePeace = 0
-            pobjMastaInf.intCaseNakabako = 0
+            'pobjMastaInf.strCaseCode = strReadCaseCode
+            'pobjMastaInf.intCaseSave = 0
+            'pobjMastaInf.intCasePeace = 0
+            'pobjMastaInf.intCaseNakabako = 0
             intRet = fintMakeSql_CaseMastaInf(strSqlCnt, strSqlDat, strReadCaseCode, strItemCode)
             If intRet <> pcstintOk Then
                 cfintRead_MastaInfomation = pcstintErr
@@ -1048,7 +1047,7 @@ ErrRise:
             End If
             lngSvDataCnt = CLng(dynRet.Rows.Count)
             If lngSvDataCnt > 0 Then
-                If CInt(dynRet.Rows(0)(pcstrTBL16_JURYO_SOTOBAKO)) > 0 Then
+                If CInt(dynRet.Rows(0)(pcstrTBL16_IRI_SU_SOTOBAKO)) > 0 Then
                     pobjMastaInf.lngCaseWeight = CInt(dynRet.Rows(0)(pcstrTBL16_JURYO_SOTOBAKO))
                     pobjMastaInf.intCasePeace = CShort(dynRet.Rows(0)(pcstrTBL16_IRI_SU_SOTOBAKO))
                     pobjMastaInf.intCaseSave = 1
