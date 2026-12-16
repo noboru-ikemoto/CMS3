@@ -34,9 +34,6 @@ Friend Class frmCMS30520
         Dim Kyaku_FLG As Short = 0
         Dim intUnitNO As Short = 0
         Dim strErr As String = ""
-        'lstBunrui = New List(Of String)
-        'lstTounyu_Su = New List(Of String)
-        'lstZanSu = New List(Of Integer)
         Dim strProcName As String = System.Reflection.MethodBase.GetCurrentMethod().Name
 
         Try
